@@ -99,7 +99,7 @@ a:hover{color:#D9A84E}
   </div>
   <div data-reveal="" style="border-radius:32px;padding:clamp(20px,3vw,40px);background:rgba(255,255,255,0.05);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 30px 70px rgba(0,0,0,.45)">
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:clamp(20px,3vw,40px) clamp(14px,2vw,28px)">
-      <sc-for list="{{ projects }}" as="p" hint-placeholder-count="7">
+      <sc-for list="{{ projects }}" as="p" hint-placeholder-count="8">
         <button onClick="{{ p.open }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 8px;border-radius:22px;transition:transform .35s cubic-bezier(.2,.8,.2,1.2),background .25s" style-hover="transform:translateY(-8px) rotate(-1.5deg);background:rgba(255,255,255,0.063)">
           <div dir="ltr" style="position:relative;width:100%;max-width:210px;aspect-ratio:1.22">
             <div style="position:absolute;left:0;top:0;width:44%;height:22%;border-radius:14px 14px 0 0;background:{{ p.back }}"></div>
@@ -263,6 +263,13 @@ a:hover{color:#D9A84E}
             <span style="padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.135);border:1px solid rgba(255,255,255,.16);font-family:'DM Mono',monospace;font-size:13px">{{ tg }}</span>
           </sc-for>
         </div>
+        <sc-if value="{{ cur.hasLinks }}" hint-placeholder-val="{{ false }}">
+          <div dir="ltr" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:{{ tagJustify }}">
+            <sc-for list="{{ cur.links }}" as="lk" hint-placeholder-count="2">
+              <a href="{{ lk.url }}" target="_blank" rel="noopener" style="padding:10px 18px;border-radius:999px;background:#F3EADB;color:#0C1319;font-size:14px;font-weight:600;text-decoration:none">{{ lk.label }} ↗</a>
+            </sc-for>
+          </div>
+        </sc-if>
         <sc-if value="{{ cur.pdf }}" hint-placeholder-val="{{ false }}">
           <div dir="ltr" ref="{{ pdfRef }}" data-screen-label="Keeta case study" style="width:min(100%,820px);margin:clamp(4px,1.5vw,16px) auto 0;border-radius:clamp(12px,1.6vw,22px);overflow:hidden;background:rgba(255,255,255,.04);box-shadow:0 30px 70px rgba(0,0,0,.4);display:flex;flex-direction:column;min-height:200px"></div>
         </sc-if>
@@ -288,7 +295,8 @@ class Component extends DCLogic {
     { back:'#6E5420', tile:'assets/sadu/t30.png' },
     { back:'#5A2350', tile:'assets/sadu/t34.png' },
     { back:'#2C6B35', tile:'assets/sadu/t32.png' },
-    { back:'#1F4E79', tile:'assets/sadu/t10.png' }
+    { back:'#1F4E79', tile:'assets/sadu/t10.png' },
+    { back:'#7A2350', tile:'assets/sadu/t24.png' }
   ];
   P = [
     { slug:'studygenie', n:'01',
@@ -347,7 +355,19 @@ class Component extends DCLogic {
         what:'نموذج أولي لأداة إدارة مشاريع لسطح المكتب، مصمم لمديري المشاريع في شركة علم. تدير عدة مشاريع في نفس الوقت، وتخطط كل مهمة بمواردها وتكلفتها واعتمادياتها، وبعدها تقرأ الخطة من مخطط Gantt وشاشات التكلفة وميزتين بالذكاء الاصطناعي لجدولة أذكى وتوزيع أعدل للموارد. وخططنا المشروع نفسه وتابعناه في Project Plan 365 من خط الأساس إلى التنفيذ الفعلي.',
         did:'مسكت مسار المشاريع والمهام كاملًا: قائمة المشاريع، وإنشاء مشروع، وتفاصيل المشروع، وإدخال المهام، وتعديلها وحذفها. كل مهمة فيها تواريخها ومواردها وتكلفتها من الساعات × السعر، واعتمادياتها بأنواعها الأربعة FS وSS وFF وSF مع التأخير، وقبل حذف أي مهمة تعرض لك بالضبط وش بيتأثر وكم بتوفر، مع زر تراجع لو غيرت رأيك.' },
       tech:['Figma','UI/UX Design','Prototyping','Design System','MS Project'],
-      screens:[['w-pl-1','4/5','Planora — 1'],['w-pl-2','4/5','Planora — 2'],['w-pl-3','4/5','Planora — 3'],['w-pl-4','4/5','Planora — 4']] }
+      screens:[['w-pl-1','4/5','Planora — 1'],['w-pl-2','4/5','Planora — 2'],['w-pl-3','4/5','Planora — 3'],['w-pl-4','4/5','Planora — 4']] },
+    { slug:'hr-retention', n:'08',
+      links:[{url:'https://sw485-group2-hr-dashboard.streamlit.app/', en:'Live dashboard', ar:'لوحة التحكم المباشرة'},{url:'https://github.com/ManarAlrazin/SW485-Project-Group2', en:'GitHub', ar:'GitHub'}],
+      en:{ title:'HR Retention Decision-Support System', kind:'Machine Learning · Decision Support · team of 7',
+        role:'Data inspection and cleaning (Phase 1), plus cluster profiling and interpretation (Phase 2).',
+        what:'What if HR could spot who is about to leave before they hand in their notice? An end-to-end ML system that predicts which of 19,158 data science candidates are looking for a new job (XGBoost, ROC-AUC 0.816, 72% recall), groups them into risk segments with K-Means, and turns every prediction into a plain-language AI briefing for HR leaders inside a 5-tab Streamlit dashboard.',
+        did:'Cleaning: I found that candidates who left their company blank were twice as likely to be job hunting (38.8% vs 18.4%), so the blank itself was a signal. Deleting incomplete rows would have lost 53% of the data, and filling the most common value would have hidden the risk and leaked test data. I kept blanks as an “Unknown” category instead: 97.3% of rows kept, zero missing values, class balance almost unchanged (24.9% to 24.6%), and no leakage. Profiling: I named and profiled the 5 K-Means segments with advice for HR for each, and spotted one segment job hunting at twice the average (50.4%), the same pattern I found while cleaning. I also wrote the Challenges and Limitations section.' },
+      ar:{ title:'نظام دعم قرار للاحتفاظ بالموظفين', kind:'تعلّم آلي · دعم القرار · فريق من 7',
+        role:'فحص البيانات وتنظيفها (المرحلة الأولى)، وتحليل الشرائح وتفسيرها (المرحلة الثانية).',
+        what:'وش لو تقدر الموارد البشرية تعرف مين بيستقيل قبل لا يقدّم استقالته؟ نظام تعلّم آلي متكامل يتنبأ مين من بين 19,158 مرشح في علوم البيانات يدوّر على وظيفة جديدة (XGBoost بدقة ROC-AUC ‏0.816 واسترجاع 72%)، ويقسّمهم لشرائح حسب درجة الخطر باستخدام K-Means، ويحوّل كل تنبؤ لملخص واضح بالذكاء الاصطناعي لقادة الموارد البشرية داخل لوحة تحكم Streamlit من 5 تبويبات.',
+        did:'في التنظيف: اكتشفت إن اللي تركوا خانة الشركة فاضية احتمال إنهم يدوّرون وظيفة ضعف غيرهم (38.8% مقابل 18.4%)، يعني الخانة الفاضية نفسها إشارة. حذف الصفوف الناقصة كان بيضيّع 53% من البيانات، وتعبئتها بالقيمة الأكثر تكرارًا كانت بتخفي الخطر وتسرّب بيانات الاختبار. فخليت الفراغات فئة مستقلة باسم «Unknown»: احتفظنا بـ 97.3% من الصفوف، بدون أي قيم ناقصة، وتوازن الفئات تقريبًا ما تغيّر (24.9% إلى 24.6%)، وبدون تسريب بيانات. وفي تحليل الشرائح: سمّيت الشرائح الخمس وحللتها مع توصية للموارد البشرية لكل وحدة، ولقيت شريحة تدوّر وظيفة بضعف المعدل (50.4%)، وهو نفس النمط اللي لقيته وقت التنظيف. وكتبت كمان قسم التحديات والقيود.' },
+      tech:['Python','pandas','scikit-learn','XGBoost','K-Means','Streamlit','Groq API'],
+      screens:[['w-hr-1','4/5','HR Retention — 1'],['w-hr-2','4/5','HR Retention — 2'],['w-hr-3','4/5','HR Retention — 3'],['w-hr-4','4/5','HR Retention — 4']] }
   ];
   T = {
     en: {
@@ -356,7 +376,7 @@ class Component extends DCLogic {
       h1a:'Hi, I’m', h1b:'Norah.',
       intro:'I build software where logic meets people. Full-stack, AI & NLP, and the interfaces people actually touch.',
       bubbles:['Hi! I’m Norah.', 'I build software where logic meets people.', 'Full-stack · AI & NLP · design.', 'Currently: looking for a 2027 co-op.'],
-      workA:'My', workB:'files', workSub:'~/norah/work — 7 folders · tap one to open', screens:'screens',
+      workA:'My', workB:'files', workSub:'~/norah/work — 8 folders · tap one to open', screens:'screens',
       aboutA:'About', aboutB:'me',
       bio:'I fell for software engineering for a reason most people don’t expect: it sits right where logic meets people. As a senior Software Engineering student at King Saud University, I work across the full stack and build real AI and NLP systems. I also care about designing interfaces people actually like using, and what draws me most is the human side of software: communication, product thinking, and understanding what people really need before building it.',
       bioHi:'I bring both technical depth and strong communication to everything I build.',
@@ -389,7 +409,7 @@ class Component extends DCLogic {
       h1a:'أهلًا، أنا', h1b:'نورة.',
       intro:'أبني برمجيات يلتقي فيها المنطق بالإنسان. تطوير متكامل، ذكاء اصطناعي ومعالجة لغات، وتجارب رقمية تصنع فرق.',
       bubbles:['أهلين! أنا نورة.', 'أبني برمجيات يلتقي فيها المنطق بالإنسان.', 'تطوير متكامل · ذكاء اصطناعي · تصميم.', 'حاليًا: أبحث عن تدريب تعاوني 2027.'],
-      workA:'ملفات', workB:'أعمالي', workSub:'٧ مجلدات · اضغط على أي مجلد لفتحه', screens:'شاشات',
+      workA:'ملفات', workB:'أعمالي', workSub:'٨ مجلدات · اضغط على أي مجلد لفتحه', screens:'شاشات',
       aboutA:'من', aboutB:'أنا؟',
       bio:'اللي جذبني لهندسة البرمجيات من البداية هو إنها مو بس أكواد وتقنيات، بل مجال يجمع بين فهم الناس وابتكار حلول تخدمهم.\n\nأنا طالبة هندسة برمجيات في جامعة الملك سعود، وعندي اهتمام بمختلف مراحل تطوير التطبيقات، من الواجهات إلى الأنظمة اللي تشتغل خلفها. أشتغل على مشاريع في الذكاء الاصطناعي ومعالجة اللغات الطبيعية (NLP)، وأستمتع بتصميم واجهات تجمع بين البساطة وسهولة الاستخدام.\n\nلكن أكثر جانب يحمّسني في هذا المجال هو التفكير في المنتج نفسه؛ كيف تبدأ الفكرة من احتياج حقيقي، وكيف نقدر نحولها إلى تجربة متكاملة لها قيمة عند المستخدم.\n\nأؤمن إن نجاح أي منتج تقني ما يعتمد على جودة برمجته فقط، بل على فهم المشكلة، والاهتمام بالتفاصيل، والتواصل الفعّال بين الأشخاص اللي يشتغلون عليه.',
       bioHi:'وهذا بالضبط اللي أحاول أقدمه في كل مشروع أكون جزء منه.',
@@ -651,7 +671,7 @@ class Component extends DCLogic {
       ? { display:"'Lalezar',sans-serif", body:"'IBM Plex Sans Arabic',sans-serif", mono:"'IBM Plex Sans Arabic',sans-serif", hand:"'Aref Ruqaa',serif", lh:'1.35', h1lh:'1.02', ls:'0', lsSm:'0' }
       : { display:"'Unbounded',sans-serif", body:"'Figtree',system-ui,sans-serif", mono:"'DM Mono',monospace", hand:"'Caveat',cursive", lh:'.9', h1lh:'.86', ls:'-.05em', lsSm:'-.03em' };
     const o = this.state.open, c = this.P[Math.max(o, 0)], cl = c[L];
-    const cur = { slug:c.slug, n:c.n, tech:c.tech, ...cl, what: cl.what || cl.kind, pdf: c.pdf || '', hasScreens: c.screens.length > 0,
+    const cur = { slug:c.slug, n:c.n, tech:c.tech, ...cl, what: cl.what || cl.kind, pdf: c.pdf || '', hasScreens: c.screens.length > 0, links: (c.links || []).map(l => ({ url: l.url, label: ar ? l.ar : l.en })), hasLinks: !!(c.links && c.links.length),
       screens: c.screens.map(([id, ratio, ph]) => ({ id, ratio, ph, radius: ratio.startsWith('9') ? '26' : '18', wr: (([x, y]) => (x / y).toFixed(4))(ratio.split('/').map(Number)), src: id.startsWith('w-') ? 'assets/work/' + id.slice(2) + '.jpg' : '' })) };
     return {
       t, f, dir: ar ? 'rtl' : 'ltr',
