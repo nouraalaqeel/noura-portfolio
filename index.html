@@ -99,7 +99,7 @@ a:hover{color:#D9A84E}
   </div>
   <div data-reveal="" style="border-radius:32px;padding:clamp(20px,3vw,40px);background:rgba(255,255,255,0.05);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 30px 70px rgba(0,0,0,.45)">
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:clamp(20px,3vw,40px) clamp(14px,2vw,28px)">
-      <sc-for list="{{ projects }}" as="p" hint-placeholder-count="6">
+      <sc-for list="{{ projects }}" as="p" hint-placeholder-count="7">
         <button onClick="{{ p.open }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 8px;border-radius:22px;transition:transform .35s cubic-bezier(.2,.8,.2,1.2),background .25s" style-hover="transform:translateY(-8px) rotate(-1.5deg);background:rgba(255,255,255,0.063)">
           <div dir="ltr" style="position:relative;width:100%;max-width:210px;aspect-ratio:1.22">
             <div style="position:absolute;left:0;top:0;width:44%;height:22%;border-radius:14px 14px 0 0;background:{{ p.back }}"></div>
@@ -287,7 +287,8 @@ class Component extends DCLogic {
     { back:'#4A3F8C', tile:'assets/sadu/t31.png' },
     { back:'#6E5420', tile:'assets/sadu/t30.png' },
     { back:'#5A2350', tile:'assets/sadu/t34.png' },
-    { back:'#2C6B35', tile:'assets/sadu/t32.png' }
+    { back:'#2C6B35', tile:'assets/sadu/t32.png' },
+    { back:'#1F4E79', tile:'assets/sadu/t10.png' }
   ];
   P = [
     { slug:'studygenie', n:'01',
@@ -337,7 +338,16 @@ class Component extends DCLogic {
       en:{ title:'Naqd', kind:'Fintech UX Case Study · team of 3', role:'UX research and design on a fintech concept from the Nasq/Nusuq bootcamp.', what:'A UI/UX case study rethinking how money transfers work in Saudi fintech apps. We studied the friction in apps like STC Pay and Barq, ran qualitative research and affinity mapping, and designed a cleaner, Arabic-first alternative: instant transfers, QR payments, scheduled transfers, and a balance that’s easy to find.', did:'' },
       ar:{ title:'نقد', kind:'دراسة حالة UX في التقنية المالية · فريق من 3', role:'بحث وتصميم تجربة المستخدم لفكرة تقنية مالية من معسكر نسق.', what:'دراسة حالة UI/UX تعيد التفكير في التحويلات المالية بالتطبيقات السعودية. درسنا نقاط الإزعاج في تطبيقات مثل STC Pay وبرق، وسوّينا بحث نوعي وخرائط تقارب، وصممنا بديل أنظف بالعربي أولًا: تحويل فوري، ودفع بـ QR، وتحويلات مجدولة، ورصيد سهل تلقاه.', did:'' },
       tech:['Figma','UX Research','Prototyping'],
-      screens:[['w-nq-1','4/5','Naqd — 1'],['w-nq-2','4/5','Naqd — 2'],['w-nq-3','4/5','Naqd — 3'],['w-nq-4','4/5','Naqd — 4']] }
+      screens:[['w-nq-1','4/5','Naqd — 1'],['w-nq-2','4/5','Naqd — 2'],['w-nq-3','4/5','Naqd — 3'],['w-nq-4','4/5','Naqd — 4']] },
+    { slug:'planora', n:'07',
+      en:{ title:'Planora', kind:'UI/UX Design · Project Management Tool · team of 5', role:'I designed the core project and task screens in Figma.',
+        what:'A desktop prototype of a project management tool built for Elm Company’s project managers. Run several projects at once, plan every task with its resources, cost and dependencies, then read the plan through a Gantt chart, live cost views and two AI features for smarter scheduling and resource balancing. We also planned and tracked the whole project ourselves in Project Plan 365, from baseline to actuals.',
+        did:'Owned the project and task flow from end to end: the projects list, create project, project details, task entry, and edit and delete task screens. Every task holds its dates, resources, cost from hours × rate, and FS, SS, FF or SF dependencies with lag, and deleting one first shows exactly what it breaks and what it saves, with an Undo if you change your mind.' },
+      ar:{ title:'Planora', kind:'تصميم UI/UX · أداة إدارة مشاريع · فريق من 5', role:'صمّمت شاشات المشاريع والمهام الأساسية في Figma.',
+        what:'نموذج أولي لأداة إدارة مشاريع لسطح المكتب، مصمم لمديري المشاريع في شركة علم. تدير عدة مشاريع في نفس الوقت، وتخطط كل مهمة بمواردها وتكلفتها واعتمادياتها، وبعدها تقرأ الخطة من مخطط Gantt وشاشات التكلفة وميزتين بالذكاء الاصطناعي لجدولة أذكى وتوزيع أعدل للموارد. وخططنا المشروع نفسه وتابعناه في Project Plan 365 من خط الأساس إلى التنفيذ الفعلي.',
+        did:'مسكت مسار المشاريع والمهام كاملًا: قائمة المشاريع، وإنشاء مشروع، وتفاصيل المشروع، وإدخال المهام، وتعديلها وحذفها. كل مهمة فيها تواريخها ومواردها وتكلفتها من الساعات × السعر، واعتمادياتها بأنواعها الأربعة FS وSS وFF وSF مع التأخير، وقبل حذف أي مهمة تعرض لك بالضبط وش بيتأثر وكم بتوفر، مع زر تراجع لو غيرت رأيك.' },
+      tech:['Figma','UI/UX Design','Prototyping','Design System','MS Project'],
+      screens:[['w-pl-1','4/5','Planora — 1'],['w-pl-2','4/5','Planora — 2'],['w-pl-3','4/5','Planora — 3'],['w-pl-4','4/5','Planora — 4']] }
   ];
   T = {
     en: {
@@ -346,7 +356,7 @@ class Component extends DCLogic {
       h1a:'Hi, I’m', h1b:'Norah.',
       intro:'I build software where logic meets people. Full-stack, AI & NLP, and the interfaces people actually touch.',
       bubbles:['Hi! I’m Norah.', 'I build software where logic meets people.', 'Full-stack · AI & NLP · design.', 'Currently: looking for a 2027 co-op.'],
-      workA:'My', workB:'files', workSub:'~/norah/work — 6 folders · tap one to open', screens:'screens',
+      workA:'My', workB:'files', workSub:'~/norah/work — 7 folders · tap one to open', screens:'screens',
       aboutA:'About', aboutB:'me',
       bio:'I fell for software engineering for a reason most people don’t expect: it sits right where logic meets people. As a senior Software Engineering student at King Saud University, I work across the full stack and build real AI and NLP systems. I also care about designing interfaces people actually like using, and what draws me most is the human side of software: communication, product thinking, and understanding what people really need before building it.',
       bioHi:'I bring both technical depth and strong communication to everything I build.',
@@ -379,7 +389,7 @@ class Component extends DCLogic {
       h1a:'أهلًا، أنا', h1b:'نورة.',
       intro:'أبني برمجيات يلتقي فيها المنطق بالإنسان. تطوير متكامل، ذكاء اصطناعي ومعالجة لغات، وتجارب رقمية تصنع فرق.',
       bubbles:['أهلين! أنا نورة.', 'أبني برمجيات يلتقي فيها المنطق بالإنسان.', 'تطوير متكامل · ذكاء اصطناعي · تصميم.', 'حاليًا: أبحث عن تدريب تعاوني 2027.'],
-      workA:'ملفات', workB:'أعمالي', workSub:'٦ مجلدات · اضغط على أي مجلد لفتحه', screens:'شاشات',
+      workA:'ملفات', workB:'أعمالي', workSub:'٧ مجلدات · اضغط على أي مجلد لفتحه', screens:'شاشات',
       aboutA:'من', aboutB:'أنا؟',
       bio:'اللي جذبني لهندسة البرمجيات من البداية هو إنها مو بس أكواد وتقنيات، بل مجال يجمع بين فهم الناس وابتكار حلول تخدمهم.\n\nأنا طالبة هندسة برمجيات في جامعة الملك سعود، وعندي اهتمام بمختلف مراحل تطوير التطبيقات، من الواجهات إلى الأنظمة اللي تشتغل خلفها. أشتغل على مشاريع في الذكاء الاصطناعي ومعالجة اللغات الطبيعية (NLP)، وأستمتع بتصميم واجهات تجمع بين البساطة وسهولة الاستخدام.\n\nلكن أكثر جانب يحمّسني في هذا المجال هو التفكير في المنتج نفسه؛ كيف تبدأ الفكرة من احتياج حقيقي، وكيف نقدر نحولها إلى تجربة متكاملة لها قيمة عند المستخدم.\n\nأؤمن إن نجاح أي منتج تقني ما يعتمد على جودة برمجته فقط، بل على فهم المشكلة، والاهتمام بالتفاصيل، والتواصل الفعّال بين الأشخاص اللي يشتغلون عليه.',
       bioHi:'وهذا بالضبط اللي أحاول أقدمه في كل مشروع أكون جزء منه.',
